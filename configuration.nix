@@ -12,6 +12,7 @@
   ];
 
   nixpkgs.config.allowUnfree = true;
+  security.rtkit.enable = true;
 
   fileSystems."/home/rsacramento/Vader" = {
     device = "/dev/disk/by-uuid/60a4b844-fa4c-4e08-a865-2aef749ef586";
@@ -52,6 +53,7 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+    wireplumber.enable = true;
   };
 
   services.udisks2.enable = true;
@@ -81,6 +83,7 @@
 
   environment.systemPackages = with pkgs; [
     neovim
+    fastfetch
     zsh
     bat
     wget
@@ -88,17 +91,25 @@
     foot
     feh
     yazi
+    emacsPackages.vterm
     pavucontrol
+    pulseaudio
+    emacs
     steam
     mangohud
     protonplus
     wl-clipboard
     swaybg
     unstable.ghostty
+    unstable.discord
     unstable.opencode
     kdePackages.breeze
     zen-browser.packages.${pkgs.system}.default
   ];
+
+  services.emacs = {
+    enable = true;
+  };
 
   programs.firefox.enable = true;
   programs.mango.enable = true;

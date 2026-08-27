@@ -13,6 +13,7 @@ let
     tmux = "tmux";
     ghostty = "ghostty";
     starship = "starship";
+    emacs = "emacs";
   };
 in
 {
@@ -27,6 +28,8 @@ in
     ripgrep
     rust-analyzer
     rustfmt
+    nil
+    typescript-language-server
     clippy
     lua-language-server
     gopls
@@ -34,7 +37,6 @@ in
     nodejs
     rustc
     cargo
-    discord
     fzf
     gcc
     gnumake
