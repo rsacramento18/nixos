@@ -94,12 +94,14 @@
     emacsPackages.vterm
     pavucontrol
     pulseaudio
+    easyeffects
     emacs
     steam
     mangohud
     protonplus
     wl-clipboard
     swaybg
+    nwg-displays
     unstable.ghostty
     unstable.discord
     unstable.opencode
