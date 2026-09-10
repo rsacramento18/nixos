@@ -9,6 +9,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./wooting.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
@@ -22,6 +23,8 @@
 
   systemd.tmpfiles.rules = [
     "Z /home/rsacramento/Vader 0755 rsacramento users -"
+    "d /usr/local/lib 0755 root root -"
+    "L+ /usr/local/lib/libpteidpkcs11.so - - - - ${pkgs.autenticacao-gov-pt-bin}/app/lib/libpteidpkcs11.so"
   ];
 
   boot.loader.systemd-boot.enable = true;
@@ -34,6 +37,12 @@
     options = "--delete-generations 5";
   };
 
+  qt = {
+    enable = true;
+    platformTheme = "gnome";   # qgnomeplatform reads GTK settings → dark palette + Colloid-Dark icons
+    style = "breeze";          # must be in the gnome set (assertion); kdePackages.breeze already installed
+  };
+
   networking.hostName = "zeus"; # Define your hostname.
   networking.networkmanager.enable = true;
 
@@ -42,6 +51,25 @@
   services.displayManager.ly.enable = true;
   services.displayManager.defaultSession = "mango";
   services.xserver.videoDrivers = [ "amdgpu" ];
+
+  hardware.amdgpu.overdrive.enable = true;   # enables overdrive/undervolt via ppfeaturemask
+  services.lact.enable = true; 
+
+  services.lact.settings.gpus."1002:747E-1DA2:D475-0000:0c:00.0" = {
+  fan_control_enabled = true;
+  fan_control_settings = {
+    mode = "curve";
+    interval_ms = 500;
+    curve = { "30" = 0.20; "50" = 0.35; "65" = 0.55; "80" = 0.80; "90" = 1.0; };
+  };
+  pmfw_options = {
+    zero_rpm = false;          # stop fan-stop cycling (works on your 6.18 kernel)
+    zero_rpm_threshold = 50;
+    target_temperature = 80;
+  };
+  clocks_configuration.voltage_offset = -50;   # mV undervolt; tune via stress test
+  power_cap = 263;                              # W, stock limit
+};
 
   console.keyMap = "pt-latin1";
 
@@ -66,6 +94,9 @@
 
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
+
+  # Enable card reader support
+  services.pcscd.enable = true;
 
   users.users.rsacramento = {
     isNormalUser = true;
@@ -98,14 +129,24 @@
     emacs
     steam
     mangohud
+    quickshell
+    libnotify
     protonplus
     wl-clipboard
+    wdisplays
     swaybg
     nwg-displays
     unstable.ghostty
     unstable.discord
     unstable.opencode
     kdePackages.breeze
+    pcsc-tools            # pcsc_scan — verify the reader is detected
+    opensc                # opensc-tool / pkcs11-tool — talk to the card
+    unstable.autenticacao-gov-pt-bin   # eidguiV2 GUI + libpteidpkcs11.so middleware
+    libmtp
+    jmtpfs
+    cmake
+    zip
     zen-browser.packages.${pkgs.system}.default
   ];
 
@@ -114,6 +155,8 @@
   };
 
   programs.firefox.enable = true;
+  programs.firefox.policies.SecurityDevices.Add.CartaoCidadao = "/usr/local/lib/libpteidpkcs11.so";
+
   programs.mango.enable = true;
   programs.zsh.enable = true;
   programs.steam.enable = true;

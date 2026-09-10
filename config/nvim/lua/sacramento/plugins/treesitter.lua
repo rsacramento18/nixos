@@ -12,7 +12,7 @@ return {
     -- ensure_installed is no longer part of setup() in nvim-treesitter v2;
     -- check via vim.treesitter so we don't re-install parsers that are already
     -- loadable (e.g. previously installed into the lazy plugin dir).
-    local want = { "vim", "javascript", "typescript", "vue", "c", "lua", "rust", "go", "zig", "markdown", "markdown_inline" }
+    local want = { "vim", "javascript", "typescript", "vue", "c", "lua", "rust", "go", "zig", "markdown", "markdown_inline", "qmljs" }
     local to_install = vim.tbl_filter(function(p)
       return not pcall(vim.treesitter.language.add, p)
     end, want)

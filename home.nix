@@ -14,6 +14,7 @@ let
     ghostty = "ghostty";
     starship = "starship";
     emacs = "emacs";
+    quickshell = "quickshell";
   };
 in
 {
@@ -23,6 +24,7 @@ in
 
   home.packages = with pkgs; [
     neovim
+    tree-sitter
     less
     tmux
     ripgrep
@@ -50,6 +52,9 @@ in
     google-chrome
     colloid-gtk-theme
     colloid-icon-theme
+    cemu
+    feh
+    mpv
   ];
 
   xdg.configFile = builtins.mapAttrs (name: subpath: {
@@ -79,8 +84,6 @@ in
       history.size = 10000;
 
       shellAliases = {
-        btw = "echo I use nixos, btw";
-        dot = "cd ~/.dotfiles";
         home = "cd ~";
         work = "cd ~/work";
         personal = "cd ~/personal";
@@ -95,6 +98,7 @@ in
         sshhades = "ssh rsacramento@192.168.1.252 -p 1818 -i ~/.ssh/hades";
         lock = "betterlockscreen -l";
         sp = "systemctl suspend";
+        nrs = "sudo nixos-rebuild switch --flake /home/rsacramento/personal/nixos#zeus";
       };
 
       localVariables = {
