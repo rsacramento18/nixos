@@ -9,6 +9,7 @@ let
   create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
   configs = {
     mango = "mango";
+    MangoHud = "MangoHud";
     nvim = "nvim";
     tmux = "tmux";
     ghostty = "ghostty";
@@ -55,6 +56,7 @@ in
     cemu
     feh
     mpv
+    arduino-ide
   ];
 
   xdg.configFile = builtins.mapAttrs (name: subpath: {
@@ -63,6 +65,11 @@ in
   }) configs;
 
   home.file.".local/bin".source = ./config/bin;
+
+  home.file."local/share/easyeffects/output" = {
+    source = create_symlink "${dotfiles}/easyeffects/output";
+    recursive = true;
+  };
 
   programs = {
     git = {
