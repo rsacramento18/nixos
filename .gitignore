@@ -1,1 +1,6 @@
 config/emacs/eln-cache/*
+config/emacs/elpa/*
+config/emacs/transient/*
+config/emacs/projects
+config/emacs/tramp
+config/emacs/auto-save-list
